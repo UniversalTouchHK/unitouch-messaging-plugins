@@ -1,6 +1,6 @@
 {
-  "name": "CPaaS Notifications",
-  "name_en": "CPaaS Notifications",
+  "name": "UniTouch Messaging",
+  "name_en": "UniTouch Messaging",
   "description": "Prepare SMS and email drafts, confirm them in CPaaS, and check delivery.",
   "description_zh": "创建短信和邮件草稿，在 CPaaS 审阅并确认发送，查询送达状态。",
   "description_en": "Prepare SMS and email drafts, confirm them in CPaaS, and check delivery.",

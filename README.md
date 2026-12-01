@@ -1,4 +1,4 @@
-# CPaaS Agent Integrations
+# UniTouch Messaging
 
 Find approved SMS and email templates, prepare a notification for one recipient, and check delivery in your AI assistant. Open the CPaaS review link to preview the content and price and confirm sending in the customer console. The plugin prepares the draft and reads the outcome.
 
@@ -20,7 +20,7 @@ If your host asks to permit draft creation, approve it there to continue. Review
 
 Run `python3 scripts/package.py` from this repository. The output is four ZIP files in `dist/`: an Agent Skill, a Claude plugin, a ChatGPT/Codex plugin, and a WorkBuddy connector. Use `--out /path/to/output` to choose another directory. All packages share the same English Skill.
 
-Run `claude plugin validate .` from the repository root to check the Claude manifest. The built archives use `https://cpass.example/mcp` and placeholder OAuth client settings for package validation.
+Run `claude plugin validate .` from the repository root to check the Claude manifest. Claude Code 2.1.333 was used to verify the `displayName` field. The built archives use `https://cpass.example/mcp` and placeholder OAuth client settings for package validation.
 
 ## Configure a host connection
 

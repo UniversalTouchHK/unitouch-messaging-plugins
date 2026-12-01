@@ -1,5 +1,6 @@
 {
   "name": "cpass",
+  "displayName": "UniTouch Messaging",
   "version": "0.1.0",
   "description": "Find approved SMS and email templates, prepare a draft for review in CPaaS, and check delivery.",
   "author": {

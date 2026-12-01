@@ -9,7 +9,7 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "CPaaS Notifications",
+        "displayName": "UniTouch Messaging",
         "shortDescription": "Prepare SMS and email notifications and check delivery.",
         "logo": "./assets/icon.png",
         "longDescription": "Connect your CPaaS account to find approved SMS and email templates, prepare a notification for one recipient, review and confirm it in CPaaS, and check delivery.",
