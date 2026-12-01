@@ -4,7 +4,8 @@
   "version": "0.1.0",
   "description": "Prepare SMS and email notifications for review in CPaaS and check delivery status.",
   "author": {
-    "name": "UniTouch"
+    "name": "UniTouch",
+    "url": "https://www.uni-interconnection.com/"
   },
   "extensions": {
     "com.openai": {
@@ -20,5 +21,14 @@
         ]
       }
     }
-  }
+  },
+  "keywords": [
+    "unitouch",
+    "cpaas",
+    "sms",
+    "email",
+    "notification templates",
+    "delivery tracking",
+    "mcp"
+  ]
 }

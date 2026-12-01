@@ -1,6 +1,6 @@
 # UniTouch Messaging
 
-Find approved SMS and email templates, prepare a notification for one recipient, and check delivery in your AI assistant. Open the CPaaS review link to preview the content and price and confirm sending in the customer console. The plugin prepares the draft and reads the outcome.
+UniTouch Messaging is the AI plugin for SMS and email notifications on the Universal Touch CPaaS platform. Use approved templates to prepare a draft, review its content and price in the customer console, confirm sending, and track delivery.
 
 ## Get started
 
@@ -15,6 +15,14 @@ Find approved SMS and email templates, prepare a notification for one recipient,
 | "Check delivery for my last CPaaS operation." | The assistant checks the original operation and distinguishes provider submission from delivery. It asks for a reference if none is available. |
 
 If your host asks to permit draft creation, approve it there to continue. Review and confirm sending in CPaaS. If the connection is expired, reconnect it in your host. If no applications appear, check the company and apps selected during authorization or ask your CPaaS administrator about app access. Revoke old connections in the CPaaS customer console.
+
+## Frequently asked questions
+
+**Which channels does UniTouch Messaging support?** The plugin supports SMS and email notifications, with one recipient per draft. The platform's broader channel portfolio, including WhatsApp and Voice, is described in the [Universal Touch product catalog](https://www.uni-interconnection.com/en/products.html).
+
+**Who can use the plugin?** A Universal Touch CPaaS customer can connect their account and authorize the company and messaging apps they have access to.
+
+**What does “provider submitted” mean?** The provider accepted the message for processing. Look for `DELIVERED` to confirm delivery.
 
 ## Build local previews
 

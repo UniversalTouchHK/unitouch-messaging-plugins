@@ -4,6 +4,16 @@
   "version": "0.1.0",
   "description": "Find approved SMS and email templates, prepare a draft for review in CPaaS, and check delivery.",
   "author": {
-    "name": "UniTouch"
-  }
+    "name": "UniTouch",
+    "url": "https://www.uni-interconnection.com/"
+  },
+  "keywords": [
+    "unitouch",
+    "cpaas",
+    "sms",
+    "email",
+    "notification templates",
+    "delivery tracking",
+    "mcp"
+  ]
 }
