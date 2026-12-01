@@ -1,0 +1,8 @@
+{
+  "name": "cpass",
+  "version": "0.1.0",
+  "description": "Prepare SMS and email notifications for review in CPaaS and check delivery status.",
+  "author": {
+    "name": "UniTouch"
+  }
+}

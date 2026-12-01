@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "cpass": {
+      "type": "streamableHttp",
+      "url": "https://cpass.example/mcp"
+    }
+  }
+}

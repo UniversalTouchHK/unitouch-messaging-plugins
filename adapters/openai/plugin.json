@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "cpass",
+  "version": "0.1.0",
+  "description": "Prepare SMS and email notifications for review in CPaaS and check delivery status.",
+  "author": {
+    "name": "UniTouch"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CPaaS Notifications",
+        "shortDescription": "Prepare SMS and email notifications and check delivery.",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

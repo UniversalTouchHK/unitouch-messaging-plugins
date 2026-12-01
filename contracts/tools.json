@@ -1,0 +1,160 @@
+[
+  {
+    "name": "cpass_capabilities_get",
+    "title": "List CPaaS applications",
+    "description": "List active applications authorized for this connection.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "channel": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "annotations": {
+      "title": "List CPaaS applications",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    },
+    "_meta": {
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "cpass.read"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "cpass_templates_list",
+    "title": "List CPaaS notification templates",
+    "description": "List approved notification templates for one application.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "appRef": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "appRef"
+      ]
+    },
+    "annotations": {
+      "title": "List CPaaS notification templates",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    },
+    "_meta": {
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "cpass.read"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "cpass_message_prepare",
+    "title": "Prepare a CPaaS notification",
+    "description": "Create a draft for one recipient. The user confirms in CPaaS before anything is sent.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "appRef": {
+          "type": "string"
+        },
+        "templateId": {
+          "type": "string"
+        },
+        "recipient": {
+          "type": "string"
+        },
+        "variables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "appRef",
+        "templateId",
+        "recipient"
+      ]
+    },
+    "annotations": {
+      "title": "Prepare a CPaaS notification",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "idempotentHint": false
+    },
+    "_meta": {
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "cpass.prepare"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "cpass_delivery_get",
+    "title": "Check CPaaS delivery",
+    "description": "Read the original operation or an existing authorized message. Provide exactly one reference.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "draftId": {
+          "type": "string"
+        },
+        "operationId": {
+          "type": "string"
+        },
+        "messageId": {
+          "type": "string"
+        },
+        "appRef": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "annotations": {
+      "title": "Check CPaaS delivery",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    },
+    "_meta": {
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "cpass.read"
+          ]
+        }
+      ]
+    }
+  }
+]

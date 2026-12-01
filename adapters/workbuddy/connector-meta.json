@@ -1,0 +1,40 @@
+{
+  "name": "CPaaS Notifications",
+  "name_en": "CPaaS Notifications",
+  "description": "Prepare SMS and email notifications and check delivery status.",
+  "description_zh": "创建短信和邮件草稿，在 CPaaS 审阅并确认发送，查询送达状态。",
+  "description_en": "Prepare SMS and email notifications and check delivery status.",
+  "source": "cpass",
+  "version": "0.1.0",
+  "type": "mcp",
+  "examples_zh": ["用指定模板创建一封通知邮件草稿"],
+  "examples_en": ["Prepare a notification email with the selected template."],
+  "minWorkbuddyVersion": "4.24.0",
+  "auth_mode": "server-side",
+  "server_auth": {
+    "auth_type": "oauth2_code",
+    "data": {
+      "oauth2": {
+        "client_id": "replace-with-workbuddy-client-id",
+        "client_secret": "PLACEHOLDER_FOR_PRIVATE_SUBMISSION",
+        "auth_url": "https://cpass.example/mcp/oauth/authorize",
+        "token_url": "https://cpass.example/mcp/oauth/token",
+        "scopes": "cpass.read cpass.prepare"
+      },
+      "provider_config": {
+        "auth_type": "oauth2_code",
+        "authorize_url": "https://cpass.example/mcp/oauth/authorize",
+        "token_endpoint": "https://cpass.example/mcp/oauth/token",
+        "scopes": ["cpass.read", "cpass.prepare"],
+        "pkce_enabled": true,
+        "token_auth_method": "body",
+        "authorize_extra_params": {
+          "resource": "https://cpass.example/mcp"
+        },
+        "token_extra_params": {
+          "resource": "https://cpass.example/mcp"
+        }
+      }
+    }
+  }
+}
