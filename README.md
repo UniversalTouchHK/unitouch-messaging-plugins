@@ -1,20 +1,20 @@
 # CPaaS Agent Integrations
 
-This repository contains the [CPaaS Agent Skill](skills/cpass/SKILL.md), plugin manifests for ChatGPT and Codex, Claude, and WorkBuddy, and the MCP tool contract in `contracts/tools.json`. The manifests connect to the remote CPaaS service hosted by `uni-customer-console`.
+Find approved SMS and email templates, prepare a notification for one recipient, and check delivery in your AI assistant. Open the CPaaS review link to preview the content and price and confirm sending in the customer console. The plugin prepares the draft and reads the outcome.
 
-Install the directory [skills/cpass](skills/cpass) using your host's Agent Skills workflow. The host also needs a CPaaS MCP connection configured with a registered OAuth client.
+## Get started
 
-Use the MCP URL supplied by your CPaaS administrator. Sign in to CPaaS and authorize the applications you intend to use. Your administrator can restrict access by company and application.
+1. Install the CPaaS plugin for your host, or add the [CPaaS Skill](skills/cpass) and connect the CPaaS MCP server using the URL supplied by your administrator.
+2. Sign in to CPaaS to authorize the company and apps you want to use. Drafts require an approved notification template.
+3. Ask **"Which CPaaS applications can I use?"** The assistant should show the names and channels of your authorized apps. This check creates no draft and sends no message.
 
-The skill discovers authorized SMS and email applications, lists notification templates, creates single-recipient drafts, and checks delivery. Open the returned CPaaS confirmation link to review and send a draft.
+| Try asking | Expected result |
+| --- | --- |
+| "Prepare an SMS notification using an approved template." | The assistant asks for missing details, then gives you a CPaaS review link for one recipient. |
+| "Prepare an email notification using an approved template." | The assistant uses an authorized email app, asks for missing template values, and gives you a CPaaS review link. |
+| "Check delivery for my last CPaaS operation." | The assistant checks the original operation and distinguishes provider submission from delivery. It asks for a reference if none is available. |
 
-Example prompts:
-
-- "Which CPaaS applications can I use?"
-- "Prepare a notification email using template Welcome. Ask me for any missing variables."
-- "Check the delivery status of the original operation."
-
-Revoke an OAuth connection in the CPaaS customer console when it is no longer needed.
+If your host asks to permit draft creation, approve it there to continue. Review and confirm sending in CPaaS. If the connection is expired, reconnect it in your host. If no applications appear, check the company and apps selected during authorization or ask your CPaaS administrator about app access. Revoke old connections in the CPaaS customer console.
 
 ## Build local previews
 
@@ -24,7 +24,7 @@ Run `claude plugin validate .` from the repository root to check the Claude mani
 
 ## Configure a host connection
 
-The CPaaS OAuth server uses authorization code with S256 PKCE. Register the host's callback URI and allow the host to request `cpass.read` and `cpass.prepare` as needed. The authorization and code exchange requests use the MCP URL as the OAuth `resource`.
+The MCP tool contract in `contracts/tools.json` describes the four tools served by CPaaS. The OAuth server uses authorization code with S256 PKCE. Register the host's callback URI and allow the host to request `cpass.read` and `cpass.prepare` as needed. The authorization and code exchange requests use the MCP URL as the OAuth `resource`.
 
 - **ChatGPT and Codex** use the portable `plugin.json` and `mcp.json`. Configure the host's registered OAuth client and provide its secret in the connection setup. [OpenAI packaging documentation](https://developers.openai.com/plugins/build/plugins)
 - **Claude** uses [.claude-plugin/plugin.json](.claude-plugin/plugin.json) and [.mcp.json](.mcp.json). Use the host's connector setup to configure OAuth. Claude Code supports a pre-registered client and callback port in a local MCP configuration. [Claude plugin packaging](https://claude.com/docs/plugins/build) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)

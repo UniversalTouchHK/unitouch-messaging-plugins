@@ -1,7 +1,7 @@
 {
   "name": "cpass",
   "version": "0.1.0",
-  "description": "Prepare SMS and email notifications for review in CPaaS and check delivery status.",
+  "description": "Find approved SMS and email templates, prepare a draft for review in CPaaS, and check delivery.",
   "author": {
     "name": "UniTouch"
   }

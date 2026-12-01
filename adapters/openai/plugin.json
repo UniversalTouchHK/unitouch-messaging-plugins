@@ -11,7 +11,13 @@
       "interface": {
         "displayName": "CPaaS Notifications",
         "shortDescription": "Prepare SMS and email notifications and check delivery.",
-        "logo": "./assets/icon.png"
+        "logo": "./assets/icon.png",
+        "longDescription": "Connect your CPaaS account to find approved SMS and email templates, prepare a notification for one recipient, review and confirm it in CPaaS, and check delivery.",
+        "defaultPrompt": [
+          "Which CPaaS applications can I use?",
+          "Prepare an SMS notification using an approved template.",
+          "Check delivery for my last CPaaS operation."
+        ]
       }
     }
   }
