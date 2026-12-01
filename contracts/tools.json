@@ -110,6 +110,7 @@
         {
           "type": "oauth2",
           "scopes": [
+            "cpass.read",
             "cpass.prepare"
           ]
         }

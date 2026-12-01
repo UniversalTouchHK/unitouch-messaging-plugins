@@ -7,7 +7,7 @@ description: List authorized CPaaS SMS and email apps and approved notification 
 
 If the user asks what they can do, explain that CPaaS can list their authorized apps and approved templates, prepare an SMS or email draft, and check a message's delivery. Suggest "Which CPaaS applications can I use?" as a read-only first check.
 
-If the connection is missing or expired, ask the user to connect or reconnect CPaaS in their host, sign in to CPaaS, and select their company and apps. If access is denied, ask them to check app access and scopes. Lookups require `cpass.read`; drafts require `cpass.prepare`. Never ask for passwords, API keys, or one-time codes.
+If the connection is missing or expired, ask the user to connect or reconnect CPaaS in their host, sign in to CPaaS, and select their company and apps. If access is denied, ask them to check app access and scopes. Lookups require `cpass.read`; drafts also require `cpass.prepare`. Never ask for passwords, API keys, or one-time codes.
 
 ## Prepare a notification
 
@@ -18,4 +18,4 @@ If the connection is missing or expired, ask the user to connect or reconnect CP
 
 ## Check a message
 
-Use `cpass_delivery_get` with exactly one of `draftId` or `operationId`, or with both `appRef` and `messageId`. Report dispatch and delivery separately. `PROVIDER_SUBMITTED` means the provider accepted the submission. Report delivery only when the status is `DELIVERED`. If the outcome is unknown, check the original reference before considering another draft. If an unsent draft has expired, ask before preparing a replacement.
+Use `cpass_delivery_get` with exactly one of `draftId` or `operationId`, or with both `appRef` and `messageId`. Report dispatch and delivery separately. `PROVIDER_SUBMITTED` means the provider accepted the submission. Report delivery only when the status is `DELIVERED`. If the outcome is unknown, keep checking the original reference. Create a replacement only after confirming that the original will not be sent and the user requests a new draft. If an unsent draft has expired, ask before preparing a replacement.
