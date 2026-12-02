@@ -1,23 +1,23 @@
 {
   "name": "UniTouch Messaging",
   "name_en": "UniTouch Messaging",
-  "description": "Prepare SMS and email drafts, confirm them in CPaaS, and check delivery.",
-  "description_zh": "创建短信和邮件草稿，在 CPaaS 审阅并确认发送，查询送达状态。",
-  "description_en": "Prepare SMS and email drafts, confirm them in CPaaS, and check delivery.",
+  "description": "Prepare SMS and email notifications for review, manage notification templates, track delivery, and check company balances in UniTouch CPaaS.",
+  "description_zh": "准备短信和邮件通知，由客户在工作台确认发送，支持通知模板、发送记录、投递状态及企业余额查询。",
+  "description_en": "Prepare SMS and email notifications for review, manage notification templates, track delivery, and check company balances in UniTouch CPaaS.",
   "source": "unitouch-messaging",
-  "version": "0.2.0",
+  "version": "0.2.5",
   "type": "mcp",
   "examples_zh": [
-    "我可以使用哪些 CPaaS 应用？",
-    "用已审核模板准备一条短信通知。",
-    "用已审核模板准备一封邮件通知。",
-    "查询我上一次 CPaaS 操作的送达状态。"
+    "用已审核模板准备一条短信。",
+    "有哪些已审核的邮件通知模板？",
+    "刚发的邮件送达了吗？",
+    "企业余额和总可用额度是多少？"
   ],
   "examples_en": [
-    "Which CPaaS applications can I use?",
     "Prepare an SMS notification using an approved template.",
-    "Prepare an email notification using an approved template.",
-    "Check delivery for my last CPaaS operation."
+    "Which email notification templates are approved?",
+    "Check the delivery status of the email I just sent.",
+    "What is my company balance and available amount?"
   ],
   "minWorkbuddyVersion": "4.24.0",
   "auth_mode": "server-side",
@@ -29,7 +29,7 @@
         "client_secret": "PLACEHOLDER_FOR_PRIVATE_SUBMISSION",
         "auth_url": "https://cpass.example/mcp/oauth/authorize",
         "token_url": "https://cpass.example/mcp/oauth/token",
-        "scopes": "cpass.read cpass.prepare"
+        "scopes": "cpass.read cpass.prepare cpass.template.request cpass.history.read cpass.balance.read"
       },
       "provider_config": {
         "auth_type": "oauth2_code",
@@ -37,7 +37,10 @@
         "token_endpoint": "https://cpass.example/mcp/oauth/token",
         "scopes": [
           "cpass.read",
-          "cpass.prepare"
+          "cpass.prepare",
+          "cpass.template.request",
+          "cpass.history.read",
+          "cpass.balance.read"
         ],
         "pkce_enabled": true,
         "token_auth_method": "body",

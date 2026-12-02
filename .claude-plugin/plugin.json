@@ -1,8 +1,8 @@
 {
   "name": "unitouch-messaging",
   "displayName": "UniTouch Messaging",
-  "version": "0.2.0",
-  "description": "Find approved SMS and email templates, prepare a draft for review in CPaaS, and check delivery.",
+  "version": "0.2.5",
+  "description": "Prepare SMS and email notifications for review, manage notification templates, track delivery, and check company balances in UniTouch CPaaS.",
   "author": {
     "name": "UniTouch",
     "url": "https://www.uni-interconnection.com/"

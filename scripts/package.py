@@ -10,28 +10,36 @@ from urllib.parse import urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = "skills/messaging/SKILL.md"
 PACKAGES = {
-    "skill": {"messaging/SKILL.md": SKILL},
     "claude": {
         ".claude-plugin/plugin.json": ".claude-plugin/plugin.json",
         ".mcp.json": ".mcp.json",
         "README.md": "README.md",
-        SKILL: SKILL,
     },
     "openai": {
         "plugin.json": "adapters/openai/plugin.json",
         "mcp.json": "adapters/openai/mcp.json",
         "assets/icon.png": "assets/icon.png",
-        SKILL: SKILL,
     },
     "workbuddy": {
         "connector-meta.json": "adapters/workbuddy/connector-meta.json",
         "mcp.json": "adapters/workbuddy/mcp.json",
         "icon.png": "assets/icon.png",
-        SKILL: SKILL,
     },
 }
+
+
+def skill_files():
+    source_dir = ROOT / "skills"
+    codex_dir = ROOT / "plugins/unitouch-messaging/skills"
+    sources = sorted(source_dir.glob("*/SKILL.md"))
+    relative_paths = {path.relative_to(source_dir) for path in sources}
+    if not sources or relative_paths != {path.relative_to(codex_dir) for path in codex_dir.glob("*/SKILL.md")}:
+        raise ValueError("The source and Codex plugin must contain the same skills")
+    for path in sources:
+        if path.read_bytes() != (codex_dir / path.relative_to(source_dir)).read_bytes():
+            raise ValueError(f"Codex skill differs from source: {path.parent.name}")
+    return sources
 
 
 def write_archive(output, name, files, overrides=None):
@@ -108,11 +116,18 @@ def main():
     parser.add_argument("--openai-token-auth-method", choices=("client_secret_basic", "client_secret_post", "none"))
     args = parser.parse_args()
     submission = openai_submission(parser, args)
+    try:
+        skills = skill_files()
+    except ValueError as error:
+        parser.error(str(error))
+    packaged_skills = {path.relative_to(ROOT).as_posix(): path for path in skills}
+    standalone_skills = {path.relative_to(ROOT / "skills").as_posix(): path for path in skills}
     args.out.mkdir(parents=True, exist_ok=True)
+    write_archive(args.out, "skill-preview", standalone_skills)
     for platform, files in PACKAGES.items():
-        write_archive(args.out, f"{platform}-preview", files)
+        write_archive(args.out, f"{platform}-preview", {**files, **packaged_skills})
     if submission is not None:
-        write_archive(args.out, "openai-submission", PACKAGES["openai"], submission)
+        write_archive(args.out, "openai-submission", {**PACKAGES["openai"], **packaged_skills}, submission)
 
 
 if __name__ == "__main__":
