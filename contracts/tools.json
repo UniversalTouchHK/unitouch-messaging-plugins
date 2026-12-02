@@ -162,5 +162,52 @@
         }
       ]
     }
+  },
+  {
+    "name": "cpass_email_template_request",
+    "title": "Request CPaaS email template review",
+    "description": "Submit a notification email template for review after the user confirms the exact application, name, subject and plain-text content in chat.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "appRef": {
+          "type": "string"
+        },
+        "templateName": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "appRef",
+        "templateName",
+        "subject",
+        "content"
+      ]
+    },
+    "annotations": {
+      "title": "Request CPaaS email template review",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "idempotentHint": false
+    },
+    "_meta": {
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "cpass.read",
+            "cpass.template.request"
+          ]
+        }
+      ]
+    }
   }
 ]

@@ -1,6 +1,6 @@
 ---
 name: messaging
-description: Use UniTouch Messaging to list authorized CPaaS SMS and email apps and approved notification templates, prepare single-recipient drafts for review, request email templates in UniTouch, and check delivery status.
+description: Use UniTouch Messaging to list authorized CPaaS SMS and email apps and approved notification templates, prepare single-recipient drafts for review, submit email templates for review, and check delivery status.
 ---
 
 ## Connect and get started
@@ -18,7 +18,12 @@ If the connection is missing or expired, ask the user to connect or reconnect CP
 
 ## Apply for an email template
 
-Call `cpass_capabilities_get` with `channel: "EMAIL"` and share the returned `emailTemplateUrl`. In the customer workbench, the user selects their email app, opens **Email Templates**, and submits the template for review. If the URL is unavailable, give the same navigation in the user's connected workbench. Wait for approval before using the template.
+1. Call `cpass_capabilities_get` with `channel: "EMAIL"`. Use the email app the user selected, or ask which one to use if several fit.
+2. Collect the template name, subject, and plain-text content. Use `${name}` for values that will be supplied when the template is used. Show the exact app, name, subject, and content, then get the user's confirmation in chat.
+3. Call `cpass_email_template_request` with `appRef`, `templateName`, `subject`, and `content`. This tool requires `cpass.template.request`. If prompted, have the user reconnect and authorize email template requests.
+4. Report a successful submission as pending review and share the returned `emailTemplateUrl`. If the outcome is uncertain, check Email Templates in the workbench before submitting again. Use an approved template for sending.
+
+When the host has no template request tool, share the `emailTemplateUrl` from the application lookup so the user can submit it in the workbench.
 
 ## Check a message
 
