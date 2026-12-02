@@ -81,7 +81,7 @@ def openai_submission(parser, args):
         parser.error("--openai-client-id must match the registered OAuth client ID")
 
     config = json.loads((ROOT / PACKAGES["openai"]["mcp.json"]).read_text(encoding="utf-8"))
-    server = config["mcpServers"]["cpass"]
+    server = config["mcpServers"]["unitouch-messaging"]
     server["url"] = url
     server["extensions"] = {
         "com.openai": {

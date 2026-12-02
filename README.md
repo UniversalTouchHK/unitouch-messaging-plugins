@@ -40,7 +40,7 @@ Add the [GitHub repository](https://github.com/UniversalTouchHK/unitouch-messagi
 
 If you installed the earlier preview, remove or disable it and install the new entry. The marketplace and plugin IDs changed in this preview release.
 
-Configure OAuth in the local Codex host. The TEST OAuth client currently registers the HTTPS customer console callback. A Codex loopback callback requires its own registered client configuration. Use the OpenAI submission build below for the submission-only authentication metadata.
+In Codex Settings → MCP servers, select **unitouch-messaging** and choose **Authenticate**. Sign in to the UniTouch customer workbench and approve access to the selected applications. The browser returns to Codex automatically.
 
 - **ChatGPT and Codex** use the portable `plugin.json` and `mcp.json`. For public submission, build the OpenAI-specific ZIP described below and enter the client secret in the submission portal when required. [OpenAI packaging documentation](https://developers.openai.com/plugins/build/plugins)
 - **Claude** uses [.claude-plugin/plugin.json](.claude-plugin/plugin.json) and [.mcp.json](.mcp.json). Use the host's connector setup to configure OAuth. The CPaaS service supports registered HTTPS callbacks. Claude Code loopback OAuth has yet to be validated with this service. [Claude plugin packaging](https://claude.com/docs/plugins/build) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
