@@ -1,6 +1,6 @@
 # UniTouch Messaging
 
-Connect Codex to UniTouch CPaaS to look up authorized SMS and email applications, find approved templates, prepare a notification for review, and check delivery status. This release connects to Singapore TEST. An enabled UniTouch TEST customer account is required to use the tools.
+Connect Codex to UniTouch CPaaS to look up authorized SMS and email applications, find approved templates, prepare a notification for review, request email templates, check sending records and delivery, and review company balances. This release connects to Singapore TEST. An enabled UniTouch TEST customer account is required to use the tools.
 
 ## Install in Codex
 
@@ -9,7 +9,7 @@ Connect Codex to UniTouch CPaaS to look up authorized SMS and email applications
 3. Open **UniTouch Plugins**, select **UniTouch Messaging**, and click **Install**.
 4. Open **Settings → MCP servers**, find **unitouch-messaging**, and click **Authenticate**. Sign in to UniTouch, review the requested permissions, select your application, and approve access. The browser returns to Codex automatically.
 
-In a new conversation, select **UniTouch Messaging** and ask “Which applications can I use?” Only applications selected during authorization should appear. You can ask in your preferred language.
+In a new conversation, select **UniTouch Messaging** and ask “Which applications can I use?” Only applications selected during authorization should appear. You can ask in your preferred language. Sending history and company balance each require separate consent.
 
 ## Update or disconnect
 
