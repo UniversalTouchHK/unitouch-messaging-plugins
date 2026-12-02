@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unitouch-messaging",
-  "version": "0.2.4",
-  "description": "Send SMS and email notifications with CPaaS and check sending records, delivery and company balances.",
+  "version": "0.2.5",
+  "description": "Prepare SMS and email notifications for review, manage notification templates, track delivery, and check company balances in UniTouch CPaaS.",
   "author": {
     "name": "UniTouch",
     "url": "https://www.uni-interconnection.com/"
@@ -13,7 +13,7 @@
         "displayName": "UniTouch Messaging",
         "shortDescription": "SMS and email notifications",
         "logo": "./assets/icon.png",
-        "longDescription": "Connect your CPaaS account to prepare SMS and email notifications for review, request email templates, check sending records and delivery, and view your company balance.",
+        "longDescription": "Connect your UniTouch CPaaS account to prepare SMS and email notifications for confirmation in the workbench, browse approved templates or request email template review, check message history and delivery, and view your company balance.",
         "defaultPrompt": [
           "Which CPaaS applications can I use?",
           "Show my latest SMS sending records.",

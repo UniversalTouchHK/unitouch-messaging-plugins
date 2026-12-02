@@ -11,6 +11,17 @@ Connect Codex to UniTouch CPaaS to look up authorized SMS and email applications
 
 In a new conversation, select **UniTouch Messaging** and ask “Which applications can I use?” Only applications selected during authorization should appear. You can ask in your preferred language. Sending history and company balance each require separate consent.
 
+## Use the four Skills
+
+| Skill | Try asking |
+| --- | --- |
+| [Messaging](plugins/unitouch-messaging/skills/messaging) | “Prepare an email with an approved notification template.” |
+| [Message Templates](plugins/unitouch-messaging/skills/message-templates) | “Which email notification templates are approved?” |
+| [Message Tracking](plugins/unitouch-messaging/skills/message-tracking) | “Did the email I just sent get delivered?” |
+| [Account Balance](plugins/unitouch-messaging/skills/account-balance) | “What are my company balance and available funds?” |
+
+Codex can select the appropriate Skill from your request. Review and confirm sends in the workbench. For a new email template, review the preview and confirm in chat to submit it for review.
+
 ## Update or disconnect
 
 Refresh the **UniTouch Plugins** marketplace in Codex and check the installed plugin version. To revoke a connection, open **Manage AI app authorizations** in the UniTouch customer workbench and revoke the corresponding grant.
