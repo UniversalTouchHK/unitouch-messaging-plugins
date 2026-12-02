@@ -71,7 +71,7 @@
   {
     "name": "cpass_message_prepare",
     "title": "Prepare a CPaaS notification",
-    "description": "Create a draft for one recipient. The user confirms in CPaaS before anything is sent.",
+    "description": "Create a draft for one recipient. For SMS, provide an approved template ID. For email, provide an approved template ID or a subject and plain-text content. The user confirms in CPaaS before sending.",
     "inputSchema": {
       "type": "object",
       "additionalProperties": false,
@@ -90,11 +90,16 @@
           "additionalProperties": {
             "type": "string"
           }
+        },
+        "subject": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
         }
       },
       "required": [
         "appRef",
-        "templateId",
         "recipient"
       ]
     },
