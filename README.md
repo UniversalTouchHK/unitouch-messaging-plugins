@@ -4,7 +4,7 @@ UniTouch Messaging is the AI plugin for SMS and email notifications on the Unive
 
 ## Get started
 
-1. Install the CPaaS plugin for your host, or add the [CPaaS Skill](skills/cpass) and connect the CPaaS MCP server using the URL supplied by your administrator.
+1. Install UniTouch Messaging for your host, or add the [Messaging Skill](skills/messaging) and connect the CPaaS MCP server using the URL supplied by your administrator.
 2. Sign in to CPaaS to authorize the company and apps you want to use. Drafts require an approved notification template.
 3. Ask **"Which CPaaS applications can I use?"** The assistant should show the names and channels of your authorized apps. This check creates no draft and sends no message.
 
@@ -36,7 +36,9 @@ The MCP tool contract in `contracts/tools.json` describes the four tools served 
 
 ### Install the Singapore TEST plugin in Codex
 
-Check out this TEST branch and open the repository in Codex. Select the `unitouch-singapore-test` local marketplace and install **UniTouch Messaging**. The plugin includes the shared English Skill and targets the Singapore TEST MCP endpoint. Use a regular TEST customer account and an approved fixture recipient.
+Add the [GitHub repository](https://github.com/UniversalTouchHK/unitouch-messaging-plugins) as a Codex marketplace source and select the `test/20261202-codex-plugin` Git ref. You can also open a local checkout of this branch in Codex. Select **UniTouch Plugins** and install **UniTouch Messaging**. The plugin ID is `unitouch-messaging`, and Codex exposes its English Skill as `unitouch-messaging:messaging`. This branch connects to Singapore TEST. Use a regular TEST customer account and an approved fixture recipient.
+
+If you installed the earlier preview, remove or disable it and install the new entry. The marketplace and plugin IDs changed in this preview release.
 
 Configure OAuth in the local Codex host. The TEST OAuth client currently registers the HTTPS customer console callback. A Codex loopback callback requires its own registered client configuration. Use the OpenAI submission build below for the submission-only authentication metadata.
 
@@ -54,6 +56,6 @@ python3 scripts/package.py --openai-mcp-url https://cpass.example/mcp \
   --openai-token-auth-method client_secret_post
 ```
 
-Upload `dist/cpass-openai-submission.zip` through **With MCP**. Register the exact callback shown by the portal and enter the client secret there when required. The MCP URL must match the resource metadata exactly. The OpenAI extension requests `cpass.read` on every authorization and lets the host request `cpass.prepare` when creating a draft. [OpenAI OAuth submission](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
+Upload `dist/unitouch-messaging-openai-submission.zip` through **With MCP**. Register the exact callback shown by the portal and enter the client secret there when required. The MCP URL must match the resource metadata exactly. The OpenAI extension requests `cpass.read` on every authorization and lets the host request `cpass.prepare` when creating a draft. [OpenAI OAuth submission](https://developers.openai.com/plugins/deploy/submission#configure-authentication-for-submission)
 
 Before submission, configure the approved public endpoint and platform client settings, complete the platform's required listings and license information, and test OAuth and tool calls from the target host. Keep credentials and customer data out of this repository and public archives.

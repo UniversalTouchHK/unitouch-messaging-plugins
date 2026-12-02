@@ -1,11 +1,14 @@
 {
-  "name": "unitouch-singapore-test",
+  "name": "unitouch-plugins",
+  "interface": {
+    "displayName": "UniTouch Plugins"
+  },
   "plugins": [
     {
-      "name": "cpass",
+      "name": "unitouch-messaging",
       "source": {
         "source": "local",
-        "path": "./plugins/cpass"
+        "path": "./plugins/unitouch-messaging"
       },
       "policy": {
         "installation": "AVAILABLE",

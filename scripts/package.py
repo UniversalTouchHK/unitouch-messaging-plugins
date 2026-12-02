@@ -10,9 +10,9 @@ from urllib.parse import urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = "skills/cpass/SKILL.md"
+SKILL = "skills/messaging/SKILL.md"
 PACKAGES = {
-    "skill": {"cpass/SKILL.md": SKILL},
+    "skill": {"messaging/SKILL.md": SKILL},
     "claude": {
         ".claude-plugin/plugin.json": ".claude-plugin/plugin.json",
         ".mcp.json": ".mcp.json",
@@ -35,7 +35,7 @@ PACKAGES = {
 
 
 def write_archive(output, name, files, overrides=None):
-    archive = output / f"cpass-{name}.zip"
+    archive = output / f"unitouch-messaging-{name}.zip"
     overrides = overrides or {}
     with ZipFile(archive, "w") as bundle:
         for name, source in files.items():

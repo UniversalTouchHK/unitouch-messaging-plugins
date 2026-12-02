@@ -1,6 +1,6 @@
 ---
-name: cpass
-description: List authorized CPaaS SMS and email apps and approved notification templates, prepare single-recipient drafts for review, and check delivery status.
+name: messaging
+description: Use UniTouch Messaging to list authorized CPaaS SMS and email apps and approved notification templates, prepare single-recipient drafts for review, and check delivery status.
 ---
 
 ## Connect and get started
