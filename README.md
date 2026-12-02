@@ -38,7 +38,7 @@ The MCP tool contract in `contracts/tools.json` describes the four tools served 
 
 Check out this TEST branch and open the repository in Codex. Select the `unitouch-singapore-test` local marketplace and install **UniTouch Messaging**. The plugin includes the shared English Skill and targets the Singapore TEST MCP endpoint. Use a regular TEST customer account and an approved fixture recipient.
 
-The TEST OAuth client currently registers the HTTPS customer console callback. A Codex loopback callback requires its own registered client configuration. This test package contains only the public client ID.
+Configure OAuth in the local Codex host. The TEST OAuth client currently registers the HTTPS customer console callback. A Codex loopback callback requires its own registered client configuration. Use the OpenAI submission build below for the submission-only authentication metadata.
 
 - **ChatGPT and Codex** use the portable `plugin.json` and `mcp.json`. For public submission, build the OpenAI-specific ZIP described below and enter the client secret in the submission portal when required. [OpenAI packaging documentation](https://developers.openai.com/plugins/build/plugins)
 - **Claude** uses [.claude-plugin/plugin.json](.claude-plugin/plugin.json) and [.mcp.json](.mcp.json). Use the host's connector setup to configure OAuth. The CPaaS service supports registered HTTPS callbacks. Claude Code loopback OAuth has yet to be validated with this service. [Claude plugin packaging](https://claude.com/docs/plugins/build) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
