@@ -164,6 +164,88 @@
     }
   },
   {
+    "name": "cpass_message_history_list",
+    "title": "List CPaaS sending records",
+    "description": "List SMS or email sending records for one authorized app. Defaults to the last seven days, page 1 and 10 records. Use ISO 8601 timestamps with timezone; the maximum date range is 90 days. Optional recipient filter (SMS phone as stored, email address or substring). Optional deliveryStatus: 0 pending/unknown, 1 delivered, 2 failed/bounced, 3 complaint (email only).",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "appRef": {
+          "type": "string"
+        },
+        "startTime": {
+          "type": "string"
+        },
+        "endTime": {
+          "type": "string"
+        },
+        "recipient": {
+          "type": "string"
+        },
+        "deliveryStatus": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "pageSize": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "appRef"
+      ]
+    },
+    "annotations": {
+      "title": "List CPaaS sending records",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    },
+    "_meta": {
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "cpass.read",
+            "cpass.history.read"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "cpass_balance_get",
+    "title": "Read CPaaS company balance",
+    "description": "Read the authorized company's account balance, total available amount and currency.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    },
+    "annotations": {
+      "title": "Read CPaaS company balance",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    },
+    "_meta": {
+      "securitySchemes": [
+        {
+          "type": "oauth2",
+          "scopes": [
+            "cpass.read",
+            "cpass.balance.read"
+          ]
+        }
+      ]
+    }
+  },
+  {
     "name": "cpass_email_template_request",
     "title": "Request CPaaS email template review",
     "description": "Submit a notification email template for review after the user confirms the exact application, name, subject and plain-text content in chat.",

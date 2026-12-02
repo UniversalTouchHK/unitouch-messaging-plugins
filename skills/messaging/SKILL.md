@@ -1,11 +1,11 @@
 ---
 name: messaging
-description: Use UniTouch Messaging to list authorized CPaaS SMS and email apps and approved notification templates, prepare single-recipient drafts for review, submit email templates for review, and check delivery status.
+description: Use UniTouch Messaging to list authorized CPaaS SMS and email apps and approved notification templates, prepare single-recipient drafts for review, submit email templates for review, check delivery status and sending history, and read company balances.
 ---
 
 ## Connect and get started
 
-If the user asks what they can do, explain that CPaaS can list their authorized apps and approved templates, prepare an SMS or email draft, and check a message's delivery. Suggest "Which CPaaS applications can I use?" as a read-only first check.
+If the user asks what they can do, summarize the available notification, template, sending history, delivery and balance tools. Suggest "Which CPaaS applications can I use?" as a read-only first check.
 
 If the connection is missing or expired, ask the user to connect or reconnect CPaaS in their host, sign in to CPaaS, and select their company and apps. If access is denied, ask them to check app access and scopes. Lookups require `cpass.read`; drafts also require `cpass.prepare`. Never ask for passwords, API keys, or one-time codes.
 
@@ -24,6 +24,12 @@ If the connection is missing or expired, ask the user to connect or reconnect CP
 4. Report a successful submission as pending review and share the returned `emailTemplateUrl`. If the outcome is uncertain, check Email Templates in the workbench before submitting again. Use an approved template for sending.
 
 When the host has no template request tool, share the `emailTemplateUrl` from the application lookup so the user can submit it in the workbench.
+
+## Look up sending records and balances
+
+- For a list of SMS or email sends, call `cpass_message_history_list` for one authorized app. Use `cpass_capabilities_get` to resolve its `appRef` when needed. History requires `cpass.history.read`. The default is the past seven days, page 1, 10 records. Use ISO 8601 timestamps with timezone for custom ranges of up to 90 days. Optionally filter by recipient or delivery status. Returned recipients are masked. Use a row's `messageId` and the same `appRef` for individual delivery details.
+- For an account balance or available funds, call `cpass_balance_get` with no arguments. It requires `cpass.balance.read` and returns amounts and currency for the connected company. Distinguish the account balance from the total available amount, which can include credit.
+- If authorization is needed, have the user connect or approve the requested lookup scope in their host. Preserve the requested app, filters and date range when continuing the query.
 
 ## Check a message
 
