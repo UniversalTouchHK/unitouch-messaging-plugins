@@ -1,7 +1,7 @@
 {
   "name": "unitouch-messaging",
   "displayName": "UniTouch Messaging",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Prepare SMS and email notifications for review, manage notification templates, track delivery, and check company balances in UniTouch CPaaS.",
   "author": {
     "name": "UniTouch",

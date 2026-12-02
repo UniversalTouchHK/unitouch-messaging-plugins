@@ -5,7 +5,7 @@
   "description_zh": "准备短信和邮件通知，由客户在工作台确认发送，支持通知模板、发送记录、投递状态及企业余额查询。",
   "description_en": "Prepare SMS and email notifications for review, manage notification templates, track delivery, and check company balances in UniTouch CPaaS.",
   "source": "unitouch-messaging",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "type": "mcp",
   "examples_zh": [
     "用已审核模板准备一条短信。",
