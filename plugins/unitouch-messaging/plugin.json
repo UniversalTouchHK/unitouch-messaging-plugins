@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unitouch-messaging",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Prepare SMS and email notifications for review in CPaaS and check delivery status.",
   "author": {
     "name": "UniTouch",
