@@ -1,6 +1,6 @@
 ---
 name: messaging
-description: Use UniTouch Messaging to list authorized CPaaS SMS and email apps and approved notification templates, prepare single-recipient drafts for review, and check delivery status.
+description: Use UniTouch Messaging to list authorized CPaaS SMS and email apps and approved notification templates, prepare single-recipient drafts for review, request email templates in UniTouch, and check delivery status.
 ---
 
 ## Connect and get started
@@ -11,10 +11,14 @@ If the connection is missing or expired, ask the user to connect or reconnect CP
 
 ## Prepare a notification
 
-1. Use `cpass_capabilities_get` to list authorized apps, optionally filtered by `channel` (`SMS` or `EMAIL`). If no apps are returned, ask the user to check their authorization and app access. If several apps match, ask which one to use.
-2. Use `cpass_templates_list` with the selected `appRef` to find the approved notification template and its required variable names. If no approved template matches, ask the user to choose or arrange approval for a template in CPaaS.
-3. Ask for one recipient and any missing template values. Use an international number for SMS or an email address for email. Call `cpass_message_prepare` with `appRef`, `templateId`, `recipient`, and the required values as strings in the `variables` object. For requests involving multiple recipients, ask the user to select one.
+1. Use `cpass_capabilities_get` for the requested channel. If multiple authorized apps fit, ask which one to use. Reuse a channel and app the user has already selected.
+2. For email with a requested subject and body, use `cpass_message_prepare` with `appRef`, `recipient`, `subject`, and plain-text `content`. Include line breaks as needed. Omit `templateId` and `variables` in this mode.
+3. For SMS or a request to use an approved email template, call `cpass_templates_list` for the app. Collect the recipient and missing variables, then call `cpass_message_prepare` with `appRef`, `templateId`, `recipient`, and `variables`. For multiple recipients, ask the user to select one.
 4. Say the draft is awaiting confirmation. Show the returned `approvalUrl` as the CPaaS review link, and include the masked recipient and quoted amount with currency when available. The user reviews the message and confirms sending in CPaaS, even if they already said "send" in chat.
+
+## Apply for an email template
+
+Call `cpass_capabilities_get` with `channel: "EMAIL"` and share the returned `emailTemplateUrl`. In the customer workbench, the user selects their email app, opens **Email Templates**, and submits the template for review. If the URL is unavailable, give the same navigation in the user's connected workbench. Wait for approval before using the template.
 
 ## Check a message
 
