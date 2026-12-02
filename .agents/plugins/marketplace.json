@@ -1,0 +1,17 @@
+{
+  "name": "unitouch-singapore-test",
+  "plugins": [
+    {
+      "name": "cpass",
+      "source": {
+        "source": "local",
+        "path": "./plugins/cpass"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -34,6 +34,12 @@ Run `claude plugin validate .` from the repository root to check the Claude mani
 
 The MCP tool contract in `contracts/tools.json` describes the four tools served by CPaaS. The OAuth server uses authorization code with S256 PKCE. Register the host's callback URI and allow the host to request `cpass.read` and `cpass.prepare` as needed. The authorization and code exchange requests use the MCP URL as the OAuth `resource`.
 
+### Install the Singapore TEST plugin in Codex
+
+Check out this TEST branch and open the repository in Codex. Select the `unitouch-singapore-test` local marketplace and install **UniTouch Messaging**. The plugin includes the shared English Skill and targets the Singapore TEST MCP endpoint. Use a regular TEST customer account and an approved fixture recipient.
+
+The TEST OAuth client currently registers the HTTPS customer console callback. A Codex loopback callback requires its own registered client configuration. This test package contains only the public client ID.
+
 - **ChatGPT and Codex** use the portable `plugin.json` and `mcp.json`. For public submission, build the OpenAI-specific ZIP described below and enter the client secret in the submission portal when required. [OpenAI packaging documentation](https://developers.openai.com/plugins/build/plugins)
 - **Claude** uses [.claude-plugin/plugin.json](.claude-plugin/plugin.json) and [.mcp.json](.mcp.json). Use the host's connector setup to configure OAuth. The CPaaS service supports registered HTTPS callbacks. Claude Code loopback OAuth has yet to be validated with this service. [Claude plugin packaging](https://claude.com/docs/plugins/build) · [Claude Code MCP setup](https://code.claude.com/docs/en/mcp)
 - **WorkBuddy** uses `connector-meta.json` and `mcp.json`. Configure the pre-registered OAuth client and exact callback with WorkBuddy. The example includes the required resource on authorization and code exchange. Enter credentials only in the private submission flow. [WorkBuddy connector documentation](https://open.workbuddy.cn/docs/connector)

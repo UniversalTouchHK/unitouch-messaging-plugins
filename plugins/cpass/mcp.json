@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "cpass": {
+      "type": "streamable-http",
+      "url": "https://test-customer-console.uni-interconnection.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "provided",
+              "clientId": "cpass-agent-test-20261201",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "baseScopes": [
+              "cpass.read"
+            ],
+            "defaultScopes": []
+          }
+        }
+      }
+    }
+  }
+}
