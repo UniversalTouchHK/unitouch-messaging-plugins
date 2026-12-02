@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "unitouch-messaging",
+  "version": "0.2.0",
+  "description": "Prepare SMS and email notifications for review in CPaaS and check delivery status.",
+  "author": {
+    "name": "UniTouch",
+    "url": "https://www.uni-interconnection.com/"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "UniTouch Messaging",
+        "shortDescription": "SMS and email notifications",
+        "logo": "./assets/icon.png",
+        "longDescription": "Connect your CPaaS account to find approved SMS and email templates, prepare a notification for one recipient, review and confirm it in CPaaS, and check delivery.",
+        "defaultPrompt": [
+          "Which CPaaS applications can I use?",
+          "Prepare an SMS notification using an approved template.",
+          "Check delivery for my last CPaaS operation."
+        ]
+      }
+    }
+  },
+  "keywords": [
+    "unitouch",
+    "cpaas",
+    "sms",
+    "email",
+    "notification templates",
+    "delivery tracking",
+    "mcp"
+  ]
+}

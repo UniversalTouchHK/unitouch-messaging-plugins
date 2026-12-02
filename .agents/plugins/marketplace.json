@@ -1,0 +1,20 @@
+{
+  "name": "unitouch-plugins",
+  "interface": {
+    "displayName": "UniTouch Plugins"
+  },
+  "plugins": [
+    {
+      "name": "unitouch-messaging",
+      "source": {
+        "source": "local",
+        "path": "./plugins/unitouch-messaging"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
