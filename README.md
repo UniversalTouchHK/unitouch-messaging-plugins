@@ -1,6 +1,6 @@
 # UniTouch Messaging
 
-Connect Codex to UniTouch CPaaS to look up authorized SMS and email applications, find approved templates, prepare a notification for review, request email templates, check sending records and delivery, and review company balances. This release connects to Singapore TEST. An enabled UniTouch TEST customer account is required to use the tools.
+Connect Codex to UniTouch CPaaS to look up authorized SMS and email applications, find approved templates, prepare a notification for review, request email templates, check sending records and delivery, and review company balances. This release connects to UniTouch production. Sign in with your UniTouch CPaaS customer account to authorize access.
 
 ## Install in Codex
 

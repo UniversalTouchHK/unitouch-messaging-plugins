@@ -3,7 +3,7 @@
   "mcpServers": {
     "unitouch-messaging": {
       "type": "streamable-http",
-      "url": "https://test-customer-console.uni-interconnection.com/mcp"
+      "url": "https://customer-console.uni-interconnection.com/mcp"
     }
   }
 }
