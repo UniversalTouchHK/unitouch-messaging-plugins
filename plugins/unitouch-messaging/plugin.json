@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unitouch-messaging",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "description": "Prepare SMS and email notifications for review, manage notification templates, track delivery, and check company balances in UniTouch CPaaS.",
   "author": {
     "name": "UniTouch",
@@ -11,9 +11,9 @@
     "com.openai": {
       "interface": {
         "displayName": "UniTouch Messaging",
-        "shortDescription": "SMS and email notifications",
+        "shortDescription": "SMS and email notifications · WhatsApp in the workbench",
         "logo": "./assets/icon.png",
-        "longDescription": "Connect your UniTouch CPaaS account to prepare SMS and email notifications for confirmation in the workbench, browse approved templates or request email template review, check message history and delivery, and view your company balance.",
+        "longDescription": "Connect your UniTouch CPaaS account to prepare SMS and email notifications for confirmation in the workbench, browse approved templates or request email template review, check message history and delivery, and view your company balance. WhatsApp is available in the UniTouch customer workbench.",
         "defaultPrompt": [
           "Which CPaaS applications can I use?",
           "Show my latest SMS sending records.",
