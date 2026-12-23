@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "unitouch-messaging",
-  "version": "0.2.9",
-  "description": "Prepare SMS and email notifications for review, manage notification templates, track delivery, and check company balances in UniTouch CPaaS.",
+  "version": "0.4.0",
+  "description": "Draft SMS, email and WhatsApp notifications. Confirm in UniTouch and track delivery. Browse approved templates, view message history, check your balance and submit email templates for review. For WhatsApp, use approved text-only utility templates for one recipient at a time.",
   "author": {
     "name": "UniTouch",
     "url": "https://www.uni-interconnection.com/"
@@ -11,13 +11,13 @@
     "com.openai": {
       "interface": {
         "displayName": "UniTouch Messaging",
-        "shortDescription": "SMS and email notifications · WhatsApp in the workbench",
+        "shortDescription": "SMS, email and WhatsApp notifications",
         "logo": "./assets/icon.png",
-        "longDescription": "Connect your UniTouch CPaaS account to prepare SMS and email notifications for confirmation in the workbench, browse approved templates or request email template review, check message history and delivery, and view your company balance. WhatsApp is available in the UniTouch customer workbench.",
+        "longDescription": "Draft SMS, email and WhatsApp notifications. Confirm in UniTouch and track delivery. Browse approved templates, view message history, check your balance and submit email templates for review. For WhatsApp, use approved text-only utility templates for one recipient at a time.",
         "defaultPrompt": [
-          "Which CPaaS applications can I use?",
-          "Show my latest SMS sending records.",
-          "What is my company balance?"
+          "Which messaging apps can I use?",
+          "Show approved WhatsApp notification templates.",
+          "Was my latest notification delivered?"
         ]
       }
     }
@@ -31,6 +31,7 @@
     "delivery tracking",
     "sending records",
     "company balance",
-    "mcp"
+    "mcp",
+    "whatsapp"
   ]
 }

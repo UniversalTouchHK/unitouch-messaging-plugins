@@ -1,6 +1,6 @@
 # UniTouch Messaging
 
-Connect Codex to UniTouch CPaaS to look up authorized SMS and email applications, find approved templates, prepare a notification for review, request email templates, check sending records and delivery, and review company balances. This release connects to UniTouch production. Sign in with your UniTouch CPaaS customer account to authorize access.
+Connect Codex to UniTouch CPaaS to look up authorized SMS, email and WhatsApp applications, find approved templates, prepare a notification for review, request email templates, check sending records and delivery, and review company balances. This release connects to UniTouch production. Sign in with your UniTouch CPaaS customer account to authorize access.
 
 ## Install in Codex
 
@@ -16,11 +16,15 @@ In a new conversation, select **UniTouch Messaging** and ask “Which applicatio
 | Skill | Try asking |
 | --- | --- |
 | [Messaging](plugins/unitouch-messaging/skills/messaging) | “Prepare an email with an approved notification template.” |
-| [Message Templates](plugins/unitouch-messaging/skills/message-templates) | “Which email notification templates are approved?” |
+| [Message Templates](plugins/unitouch-messaging/skills/message-templates) | “Which WhatsApp notification templates are approved?” |
 | [Message Tracking](plugins/unitouch-messaging/skills/message-tracking) | “Did the email I just sent get delivered?” |
 | [Account Balance](plugins/unitouch-messaging/skills/account-balance) | “What are my company balance and available funds?” |
 
 Codex can select the appropriate Skill from your request. Review and confirm sends in the workbench. For a new email template, review the preview and confirm in chat to submit it for review.
+
+## WhatsApp notifications
+
+Select the WhatsApp app when connecting. If an existing connection only covers SMS and email, reconnect and include the WhatsApp app. Use an approved text-only utility template for a single recipient who has agreed to receive the notification. Review the sender, recipient, contents and cost in the workbench before confirming. Tracking covers single notifications and excludes batch tasks and mixed sends. A delivery receipt alone does not confirm that someone read the message.
 
 ## Update or disconnect
 
